@@ -1,0 +1,29 @@
+[
+  {
+    "id": "2fada0913bf653de",
+    "name": "download (4).jpg",
+    "ext": "jpg",
+    "mime": "image/jpeg",
+    "index": 2,
+    "active": true,
+    "createdAt": 1797144244727
+  },
+  {
+    "id": "a3ee3e40f17817eb",
+    "name": "sample-1-coffee.jpg",
+    "ext": "jpg",
+    "mime": "image/jpeg",
+    "index": 1,
+    "active": true,
+    "createdAt": 1797245444712
+  },
+  {
+    "id": "0efb9305201f8ebc",
+    "name": "poster_banner1.jpg",
+    "ext": "jpg",
+    "mime": "image/jpeg",
+    "index": 1,
+    "active": true,
+    "createdAt": 1797245585353
+  }
+]

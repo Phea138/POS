@@ -1,0 +1,20 @@
+[
+  {
+    "id": "987ebb6b2f4f75ba",
+    "name": "download (5).jpg",
+    "ext": "jpg",
+    "mime": "image/jpeg",
+    "index": 1,
+    "active": true,
+    "createdAt": 1797074971252
+  },
+  {
+    "id": "f2c8b2648bab4e0d",
+    "name": "download (2).jpg",
+    "ext": "jpg",
+    "mime": "image/jpeg",
+    "index": 2,
+    "active": true,
+    "createdAt": 1797144352676
+  }
+]

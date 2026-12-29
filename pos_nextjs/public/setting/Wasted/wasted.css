@@ -1,0 +1,849 @@
+
+:root {
+    /* Page backgrounds (dark brown theme) */
+    --bg-app: #573723;
+    --bg-panel: #130b06;
+    --bg-card: #3a2216;
+    --bg-inner: #2e1c10;
+    --border-color: #3f291d;
+
+    /* Text colors */
+    --text-main: #f3ebd9;
+    --text-muted: #a88f7a;
+
+    /* Accent colors */
+    --primary: #2f68e6;
+    --blue: #2f68e6;
+    --teal: #1ba27a;
+    --yellow: #d6a032;
+    --green: #21c283;
+    --red: #d94b4b;
+}
+
+
+/* ============================================================
+   2. GLOBAL RESET
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-app) !important;
+    color: var(--text-main) !important;
+    font-family: 'Inter', system-ui, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   3. PAGE LAYOUT
+   ============================================================ */
+.settings-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 32px;
+}
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Hide the legacy header — replaced by stats + sidebar tabs */
+.settings-header {
+    display: none !important;
+}
+
+
+/* ============================================================
+   4. STATS ROW (4 cards at the top)
+   ============================================================ */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-icon {
+    margin-bottom: 16px;
+    font-size: 22px;
+}
+
+.stat-value {
+    font-size: 28px;
+    margin: 0 0 4px;
+    font-weight: 700;
+}
+
+.stat-label {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.stat-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ---- Color variants (each card gets its own gradient + accent) ---- */
+.stat-brown {
+    background: linear-gradient(145deg, #3b2213, #2a180d);
+    border-color: #55321c;
+}
+.stat-brown .stat-value,
+.stat-brown .stat-icon {
+    color: #f48445 !important; 
+}
+
+.stat-blue {
+    background: linear-gradient(145deg, #182c5f, #101d42);
+    border-color: #274282;
+}
+.stat-blue .stat-value,
+.stat-blue .stat-icon {
+    color: #7ba2ff;
+}
+
+.stat-yellow {
+    background: linear-gradient(145deg, #3b2a0f, #2a1e0b);
+    border-color: #5c4118;
+}
+.stat-yellow .stat-value,
+.stat-yellow .stat-icon {
+    color: #f7c85a;
+}
+
+.stat-teal {
+    background: linear-gradient(145deg, #0f3427, #0a251c);
+    border-color: #16523e;
+}
+.stat-teal .stat-value,
+.stat-teal .stat-icon {
+    color: #4ade9e;
+}
+
+
+/* ============================================================
+   5. NAVIGATION (sidebar reshaped as horizontal tabs)
+   The sidebar component renders as <aside> with nav items +
+   a back button. We turn it into a horizontal tab bar.
+   ============================================================ */
+
+/* The sidebar itself — full width, horizontal, transparent */
+.settings-wrapper > .settings-content > aside,
+.settings-wrapper > .settings-content > .settings-sidebar {
+    width: 100% !important;
+    height: auto !important;
+    background: transparent !important;
+    border: none !important;
+    display: flex;
+    flex-direction: row !important;
+    align-items: center;
+    padding: 0 !important;
+    flex-wrap: wrap;
+}
+
+/* Hide the sidebar logo & title — not needed in tab mode */
+.settings-wrapper > .settings-content > aside .sidebar-brand,
+.settings-wrapper > .settings-content > .settings-sidebar .sidebar-brand,
+.settings-wrapper > .settings-content > aside .nav-label,
+.settings-wrapper > .settings-content > .settings-sidebar .nav-label {
+    display: none !important;
+}
+
+/* The horizontal list of tabs */
+.settings-wrapper > .settings-content > aside .nav-section,
+.settings-wrapper > .settings-content > .settings-sidebar .nav-section {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+/* Default tab style */
+.settings-wrapper > .settings-content > aside .nav-item,
+.settings-wrapper > .settings-content > .settings-sidebar .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #130b06;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.settings-wrapper > .settings-content > aside .nav-item:hover,
+.settings-wrapper > .settings-content > .settings-sidebar .nav-item:hover {
+    background: var(--bg-card);
+    color: var(--text-main);
+}
+
+/* Active tab — blue background, white text */
+.settings-wrapper > .settings-content > aside .nav-item.active,
+.settings-wrapper > .settings-content > .settings-sidebar .nav-item.active {
+    background: var(--blue);
+    color: #ffffff;
+    border-color: var(--blue);
+}
+
+/* Back button container — pushed to the right */
+.settings-wrapper > .settings-content > aside .sidebar-footer,
+.settings-wrapper > .settings-content > .settings-sidebar .sidebar-footer {
+    display: flex !important;
+    width: auto !important;
+    padding: 0 !important;
+    border: none !important;
+    margin: 0 0 0 auto !important;
+}
+
+.settings-wrapper > .settings-content > aside .sidebar-footer .btn-back,
+.settings-wrapper > .settings-content > .settings-sidebar .sidebar-footer .btn-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #130b06;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: auto;
+    margin: 0;
+}
+
+.settings-wrapper > .settings-content > aside .sidebar-footer .btn-back:hover,
+.settings-wrapper > .settings-content > .settings-sidebar .sidebar-footer .btn-back:hover {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--primary);
+}
+
+
+/* ============================================================
+   6. WASTED GRID (two-column layout)
+   ------------------------------------------------------------
+   Left column  (1.5fr): Wasted List — the items being recorded
+   Right column (1fr)  : Product List — pick products to add
+   Collapses to single column on screens < 1100px.
+   ============================================================ */
+.wasted-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+
+/* ============================================================
+   7. LIST CARDS (shared by both columns)
+   ============================================================ */
+
+/* ---- Card container ---- */
+.list-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: calc(100vh - 240px);
+    min-height: 420px;
+}
+
+/* ---- Card header (title + count badge + search) ---- */
+.list-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.list-card-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.list-card-header .count-badge {
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--blue);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+/* ---- Search input in the header ---- */
+.list-search {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-inner);
+    color: var(--text-main);
+    font-size: 13px;
+    font-family: inherit;
+    width: 180px;
+    outline: none;
+}
+
+.list-search:focus {
+    border-color: var(--primary);
+}
+
+/* ---- Scrollable table area ---- */
+.list-scroll {
+    flex: 1;
+    overflow: auto;
+}
+
+/* ---- The table itself ---- */
+.list-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+/* Header cells — sticky, dark bg, muted uppercase */
+.list-table th {
+    position: sticky;
+    top: 0;
+    background: var(--bg-panel);
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+    z-index: 1;
+}
+
+/* Body cells */
+.list-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    vertical-align: middle;
+}
+
+/* Row hover */
+.list-table tbody tr:hover {
+    background: var(--bg-inner);
+}
+
+/* Numeric columns — right aligned, no wrap */
+.list-table .num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ---- Empty state row ---- */
+.empty-row td {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 40px 12px;
+}
+
+/* ---- Inline inputs inside table cells ---- */
+.cell-input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    background: var(--bg-inner);
+    color: var(--text-main);
+}
+
+.cell-input:focus {
+    border-color: var(--primary);
+}
+
+/* Quantity input — narrow, right-aligned */
+.qty-input {
+    width: 72px;
+    text-align: right;
+}
+
+/* ---- Delete (X) button ---- */
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: rgba(217, 75, 75, 0.15);
+    color: var(--red);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-delete:hover {
+    background: var(--red);
+    color: #fff;
+}
+
+/* ---- Card footer ---- */
+.list-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-panel);
+}
+
+/* Row-variant footer (flex space-between) */
+.list-footer.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ---- Checkbox + label ---- */
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.check-label input,
+.list-table input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* ---- Small primary button (blue) ---- */
+.btn-primary-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--blue);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary-sm:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.btn-primary-sm:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ---- Export button variant (green) ---- */
+.btn-export {
+    background: var(--green);
+    color: #fff;
+}
+
+.btn-export:hover:not(:disabled) {
+    background: #1ba27a;
+}
+
+/* ---- Summary table (in the left card's footer) ---- */
+.summary-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.summary-table {
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 280px;
+}
+
+.summary-table th,
+.summary-table td {
+    padding: 4px 14px 4px 0;
+    text-align: left;
+    color: var(--text-muted);
+}
+
+.summary-table th {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.summary-table .num {
+    text-align: right;
+}
+
+.summary-table tfoot td {
+    font-weight: 700;
+    color: var(--text-main);
+    border-top: 1px solid var(--border-color);
+    padding-top: 6px;
+}
+
+/* ---- API note (hidden by default, shown by JS) ---- */
+.api-note {
+    display: none;
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    background: rgba(214, 160, 50, 0.15);
+    border: 1px solid rgba(214, 160, 50, 0.3);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--yellow);
+}
+
+
+/* ============================================================
+   8. KEYPAD MODAL (numeric entry for touch)
+   ------------------------------------------------------------
+   A centered modal with a 3x4 numeric keypad (0-9, decimal, Del)
+   plus OK/Cancel action buttons. Used for entering quantities.
+   ============================================================ */
+
+/* Overlay dims the background */
+.keypad {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9998;
+    align-items: center;
+    justify-content: center;
+}
+
+.keypad.show {
+    display: flex;
+}
+
+/* The keypad box */
+.keypad-box {
+    width: 240px;
+    max-width: 90vw;
+    padding: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: popIn 0.15s ease-out;
+}
+
+/* Pop-in animation */
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+/* Display screen at the top */
+.keypad .display {
+    height: 44px;
+    line-height: 44px;
+    padding: 0 12px;
+    margin-bottom: 10px;
+    text-align: right;
+    font-size: 22px;
+    font-weight: 600;
+    background: var(--bg-inner);
+    color: var(--text-main);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Keys grid — 3 columns */
+.keypad .keys {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+/* Individual key */
+.keypad .key {
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.keypad .key:active {
+    background: var(--bg-card);
+    transform: scale(0.96);
+}
+
+/* Delete key variant — red tint */
+.keypad .key.del {
+    background: rgba(217, 75, 75, 0.2);
+    color: var(--red);
+    font-size: 15px;
+}
+
+/* Action buttons row — 2 columns */
+.keypad .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.keypad .actions button {
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* OK button — green */
+#ok {
+    background: var(--green);
+    color: #fff;
+}
+
+/* Cancel button — neutral */
+#cancel {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+
+/* ============================================================
+   9. KEYBOARD IFRAME (promo keyboard)
+   ------------------------------------------------------------
+   A fixed-position iframe at the bottom of the screen that
+   hosts a promotional keyboard. When open, the body gets
+   extra bottom padding so content isn't hidden behind it.
+   ============================================================ */
+#promoFrame {
+    position: fixed;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    width: 640px;
+    max-width: 96vw;
+    height: 340px;
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+/* When the promo keyboard is open, add bottom padding to body */
+body.kb-open {
+    padding-bottom: 360px;
+}
+
+
+/* ============================================================
+   10. RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* Tablet landscape — wasted grid collapses to single column */
+@media (max-width: 1100px) {
+    .wasted-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile — cards become auto-height, grid stays single column */
+@media (max-width: 768px) {
+    .list-card {
+        height: auto;
+        min-height: 300px;
+    }
+
+    .wasted-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ============================================================
+   11. CUSTOM NAV FIX
+   ------------------------------------------------------------
+   Reorders the nav tabs so "Banners" sits BETWEEN "Products"
+   and "Categories" using CSS flexbox `order` properties.
+
+   How it works:
+     - .nav-row is a flex container
+     - Each .nav-item gets an `order` value:
+         Products  → order: 0  (leftmost)
+         Banners   → order: 1  (middle)
+         others    → order: 2  (default right side)
+     - The back button gets order: 3 + margin-left: auto
+       so it's pushed to the far right
+   ============================================================ */
+
+/* The nav row container — horizontal flex */
+.nav-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Make the sidebar's inner wrappers "invisible" so the .nav-item
+   children participate directly in the .nav-row flex layout */
+.nav-row > .settings-sidebar,
+.nav-row > aside {
+    display: contents !important;
+}
+
+.nav-row > .settings-sidebar .nav-section,
+.nav-row > aside .nav-section {
+    display: contents !important;
+}
+
+/* Tab style inside the nav row */
+.nav-row .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #130b06;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    order: 2;   /* default position — after Banners */
+}
+
+.nav-row .nav-item:hover {
+    background: var(--bg-card);
+    color: var(--text-main);
+}
+
+.nav-row .nav-item.active {
+    background: var(--blue);
+    color: #ffffff;
+    border-color: var(--blue);
+}
+
+/* Force "Products" to the leftmost position */
+.nav-row .nav-item[href*="product"] {
+    order: 0 !important;
+}
+
+/* Force "Banners" to the middle position */
+.nav-row .nav-item[href*="banner"] {
+    order: 1 !important;
+}
+
+/* Back button — pushed to the far right */
+.nav-row > .settings-sidebar .sidebar-footer,
+.nav-row > aside .sidebar-footer {
+    display: flex !important;
+    margin-left: auto !important;
+    order: 3 !important;
+}
+
+/* Back button styled like a tab */
+.nav-row > .settings-sidebar .sidebar-footer .btn-back,
+.nav-row > aside .sidebar-footer .btn-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #130b06;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: auto;
+    margin: 0;
+}
+
+.nav-row > .settings-sidebar .sidebar-footer .btn-back:hover,
+.nav-row > aside .sidebar-footer .btn-back:hover {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--primary);
+}
+
+/* ---- Force-hide the sidebar brand text (belt + suspenders) ---- */
+/* These rules make absolutely sure the "Settings" title/label
+   never shows up, even if other rules try to display it. */
+.sidebar-brand,
+.nav-label,
+h2.sidebar-brand,
+.sidebar-brand h2,
+.sidebar-brand p {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}

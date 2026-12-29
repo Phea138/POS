@@ -1,0 +1,962 @@
+/* ============================================================
+   1. DESIGN TOKENS
+   All colors, radii, and shadows live here so they're easy to swap.
+   ============================================================ */
+:root {
+    /* Page backgrounds (dark brown theme) */
+    --bg-app: #573723;
+    --bg-panel: #130b06;
+    --bg-card: #3a2216;
+    --bg-inner: #2e1c10;
+    --border-color: #885940;
+
+    /* Text colors */
+    --text-main: #f3ebd9;
+    --text-muted: #a88f7a;
+
+    /* Accent colors */
+    --primary: #f48445;
+    --blue: #2f68e6;
+    --teal: #1ba27a;
+    --yellow: #d6a032;
+    --green: #21c283;
+    --red: #d94b4b;
+
+    /* Button geometry */
+    --btn-radius: 8px;
+    --btn-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    --btn-shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ============================================================
+   2. GLOBAL RESET
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-app) !important;
+    color: var(--text-main) !important;
+    font-family: 'Inter', system-ui, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   3. PAGE LAYOUT
+   ============================================================ */
+.settings-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 32px;
+}
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.settings-header {
+    display: none !important;
+}
+
+
+/* ============================================================
+   4. STATS ROW
+   ============================================================ */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-icon {
+    margin-bottom: 16px;
+    font-size: 22px;
+}
+
+.stat-value {
+    font-size: 28px;
+    margin: 0 0 4px;
+    font-weight: 700;
+}
+
+.stat-label {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Color variants */
+.stat-brown {
+    background: linear-gradient(145deg, #3b2213, #2a180d);
+    border-color: #55321c;
+}
+.stat-brown .stat-value,
+.stat-brown .stat-icon {
+    color: var(--primary);
+}
+
+.stat-blue {
+    background: linear-gradient(145deg, #182c5f, #101d42);
+    border-color: #274282;
+}
+.stat-blue .stat-value,
+.stat-blue .stat-icon {
+    color: #7ba2ff;
+}
+
+.stat-yellow {
+    background: linear-gradient(145deg, #3b2a0f, #2a1e0b);
+    border-color: #5c4118;
+}
+.stat-yellow .stat-value,
+.stat-yellow .stat-icon {
+    color: #f7c85a;
+}
+
+.stat-teal {
+    background: linear-gradient(145deg, #0f3427, #0a251c);
+    border-color: #16523e;
+}
+.stat-teal .stat-value,
+.stat-teal .stat-icon {
+    color: #4ade9e;
+}
+
+
+/* ============================================================
+   5. NAVIGATION TABS
+   ============================================================ */
+.settings-wrapper > .settings-content > aside,
+.settings-wrapper > .settings-content > .settings-sidebar {
+    width: 100% !important;
+    height: auto !important;
+    background: transparent !important;
+    border: none !important;
+    display: flex;
+    flex-direction: row !important;
+    align-items: center;
+    padding: 0 !important;
+    flex-wrap: wrap;
+}
+
+.settings-wrapper > .settings-content > aside .sidebar-brand,
+.settings-wrapper > .settings-content > .settings-sidebar .sidebar-brand,
+.settings-wrapper > .settings-content > aside .nav-label,
+.settings-wrapper > .settings-content > .settings-sidebar .nav-label {
+    display: none !important;
+}
+
+.settings-wrapper > .settings-content > aside .nav-section,
+.settings-wrapper > .settings-content > .settings-sidebar .nav-section {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+.settings-wrapper > .settings-content > aside .nav-item,
+.settings-wrapper > .settings-content > .settings-sidebar .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #130b06;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.settings-wrapper > .settings-content > aside .nav-item:hover,
+.settings-wrapper > .settings-content > .settings-sidebar .nav-item:hover {
+    background: var(--bg-card);
+    color: var(--text-main);
+}
+
+.settings-wrapper > .settings-content > aside .nav-item.active,
+.settings-wrapper > .settings-content > .settings-sidebar .nav-item.active {
+    background: var(--blue);
+    color: #ffffff !important;
+    border-color: var(--blue);
+}
+
+.settings-wrapper > .settings-content > aside .nav-item.active .material-symbols-outlined,
+.settings-wrapper > .settings-content > .settings-sidebar .nav-item.active .material-symbols-outlined {
+    color: #ffffff !important;
+}
+
+.settings-wrapper > .settings-content > aside .sidebar-footer,
+.settings-wrapper > .settings-content > .settings-sidebar .sidebar-footer {
+    display: flex !important;
+    width: auto !important;
+    padding: 0 !important;
+    border: none !important;
+    margin: 0 0 0 auto !important;
+}
+
+.settings-wrapper > .settings-content > aside .sidebar-footer .btn-back,
+.settings-wrapper > .settings-content > .settings-sidebar .sidebar-footer .btn-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #130b06;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: auto;
+    margin: 0;
+}
+
+.settings-wrapper > .settings-content > aside .sidebar-footer .btn-back:hover,
+.settings-wrapper > .settings-content > .settings-sidebar .sidebar-footer .btn-back:hover {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--primary);
+}
+
+
+/* ============================================================
+   6. FORM & LIST HEADER
+   ============================================================ */
+#tab-banners {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.settings-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.settings-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.settings-card .card-header h2 {
+    font-size: 18px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#addBannerForm {
+    display: block;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg-inner);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(244, 132, 69, 0.15);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+/* Image preview (shows after a file is selected) */
+.image-preview-container {
+    margin-bottom: 20px;
+    padding: 12px;
+    background: var(--bg-inner);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.image-preview-container p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.image-preview {
+    max-width: 200px;
+    max-height: 100px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+}
+
+.btn {
+    padding: 10px 24px !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    border: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    transition: background-color 0.2s, transform 0.2s !important;
+    font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+/* Primary button — BLUE (the Add Banner button) */
+.btn-primary,
+#addBannerForm .btn-primary,
+#tab-banners .btn-primary {
+    background: var(--blue) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--blue) !important;
+}
+
+.btn-primary:hover,
+#addBannerForm .btn-primary:hover,
+#tab-banners .btn-primary:hover {
+    background: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-outline,
+#addBannerForm .btn-outline {
+    background: transparent !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+.btn-outline:hover,
+#addBannerForm .btn-outline:hover {
+    background: var(--bg-inner) !important;
+}
+
+.badge {
+    background: var(--blue);
+    color: white;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+
+/* ============================================================
+   7. CUSTOM FILE UPLOAD
+   ------------------------------------------------------------
+   Hides the ugly native "Choose File" button and replaces it
+   with a styled drop zone + custom button. The native <input>
+   is still there (visually hidden) and handles the actual file
+   selection — we just trigger it via a <label>.
+   ============================================================ */
+
+/* Hide the native file input completely */
+.file-upload-wrapper input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* The drop zone — looks like a dashed-border card */
+.file-upload-zone {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    padding: 28px 20px !important;
+    background: var(--bg-inner) !important;
+    border: 2px dashed var(--border-color) !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.2s !important;
+    text-align: center !important;
+    min-height: 130px !important;
+}
+
+/* Hover state — border turns blue, slight bg tint */
+.file-upload-zone:hover {
+    border-color: var(--blue);
+    background: rgba(47, 104, 230, 0.06);
+}
+
+/* Active (being clicked) state */
+.file-upload-zone:active {
+    transform: scale(0.99);
+}
+
+/* Drag-over state (when user drags a file onto it) */
+.file-upload-zone.drag-over {
+    border-color: var(--primary);
+    background: rgba(244, 132, 69, 0.1);
+    transform: scale(1.01);
+}
+
+/* The upload icon circle */
+.file-upload-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(47, 104, 230, 0.15);
+    border: 1px solid rgba(47, 104, 230, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7ba2ff;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.file-upload-zone:hover .file-upload-icon {
+    background: var(--blue);
+    color: #ffffff;
+}
+
+.file-upload-icon .material-symbols-outlined {
+    font-size: 22px;
+}
+
+/* The "Choose Image" button text */
+.file-upload-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    background: var(--blue);
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.file-upload-zone:hover .file-upload-button {
+    background: #1f54c7;
+}
+
+/* Helper text under the button */
+.file-upload-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* When a file IS selected, show a compact "selected" state */
+.file-upload-zone.has-file {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    padding: 14px 18px !important;
+    min-height: auto !important;
+    border-style: solid !important;
+    border-color: rgba(33, 194, 131, 0.5) !important;
+    background: rgba(33, 194, 131, 0.05) !important;
+}
+
+.file-upload-zone.has-file .file-upload-icon {
+    background: rgba(33, 194, 131, 0.15) !important;
+    border-color: rgba(33, 194, 131, 0.3) !important;
+    color: var(--green) !important;
+    width: 36px !important;
+    height: 36px !important;
+}
+
+.file-upload-zone.has-file .file-upload-icon .material-symbols-outlined {
+    font-size: 18px;
+}
+
+/* Container for filename + change button (shown when file selected) */
+.file-upload-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    text-align: left;
+    align-items: flex-start;
+}
+
+.file-upload-filename {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    word-break: break-all;
+}
+
+.file-upload-info .file-upload-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* "Change" link-button shown when a file is selected */
+.file-upload-change {
+    align-self: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #7ba2ff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.file-upload-change:hover {
+    background: rgba(47, 104, 230, 0.15);
+}
+
+
+/* ============================================================
+   8. TABLE → CARD TRANSFORMATION
+   ============================================================ */
+.list-card-transformed {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+}
+
+.table-wrap {
+    overflow: visible !important;
+    display: block !important;
+    width: 100%;
+}
+
+.table-wrap table {
+    display: block;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-wrap thead {
+    display: none !important;
+}
+
+.table-wrap tbody {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.table-wrap tbody tr {
+    display: flex !important;
+    flex-direction: column;
+    background: var(--bg-inner);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    min-height: 160px;
+    transition: border-color 0.2s;
+}
+
+.table-wrap tbody tr:hover {
+    border-color: var(--primary);
+}
+
+/* Column 1: row number (hidden) */
+.table-wrap tbody td:nth-child(1) {
+    display: none !important;
+}
+
+/* Column 2: image preview */
+.table-wrap tbody td:nth-child(2) {
+    width: 100%;
+    height: 120px;
+    background: var(--bg-card);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.table-wrap tbody td:nth-child(2) img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Column 3: banner name */
+.table-wrap tbody td:nth-child(3) {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    padding: 0;
+    margin-bottom: 8px;
+}
+
+/* Column 4: display index */
+.table-wrap tbody td:nth-child(4) {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 0;
+    margin-bottom: 16px;
+}
+
+/* Column 5: status pill */
+.table-wrap tbody td:nth-child(5) {
+    background: rgba(33, 194, 131, 0.15);
+    color: var(--green);
+    border: 1px solid rgba(33, 194, 131, 0.3);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    align-self: flex-start;
+}
+
+
+/* ============================================================
+   9. ACTION BUTTONS (Edit & Delete)
+   Same aggressive pattern as the Products page — beats legacy
+   #bannerTableBody button rules with ID-boosted selectors.
+   ============================================================ */
+
+/* Actions cell — pinned bottom right */
+.table-wrap tbody td:nth-child(6),
+.table-wrap tbody td:last-child {
+    position: absolute !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    top: auto !important;
+    left: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    z-index: 5;
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+}
+
+.table-wrap tbody td:nth-child(6) > *,
+.table-wrap tbody td:last-child > * {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+}
+
+/* Button reset */
+#bannerTableBody td:nth-child(6) button,
+#bannerTableBody td:nth-child(6) a,
+#bannerTableBody td:last-child button,
+#bannerTableBody td:last-child a,
+#tab-banners .table-wrap tbody td:nth-child(6) button,
+#tab-banners .table-wrap tbody td:last-child button,
+.table-wrap tbody td:nth-child(6) button,
+.table-wrap tbody td:nth-child(6) a,
+.table-wrap tbody td:last-child button,
+.table-wrap tbody td:last-child a {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    outline: none !important;
+    background-image: none !important;
+    background-color: transparent !important;
+    text-shadow: none !important;
+    text-decoration: none !important;
+
+    font-family: 'Inter', system-ui, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition:
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease,
+        transform 0.22s ease,
+        box-shadow 0.22s ease !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-height: 36px;
+    padding: 8px 16px !important;
+    border-radius: var(--btn-radius) !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    white-space: nowrap !important;
+    user-select: none;
+}
+
+/* EDIT — blue tint, glows on hover */
+.table-wrap tbody td:nth-child(6) button:first-child,
+.table-wrap tbody td:nth-child(6) button:first-of-type,
+.table-wrap tbody td:nth-child(6) a:first-child,
+.table-wrap tbody td:nth-child(6) [class*="edit" i],
+.table-wrap tbody td:nth-child(6) [id*="edit" i],
+.table-wrap tbody td:last-child button:first-child,
+.table-wrap tbody td:last-child button:first-of-type,
+.table-wrap tbody td:last-child [class*="edit" i],
+.table-wrap tbody td:last-child [id*="edit" i],
+#bannerTableBody td:nth-child(6) button:first-child,
+#bannerTableBody td:nth-child(6) button:first-of-type,
+#bannerTableBody td:last-child button:first-child,
+#bannerTableBody td:last-child button:first-of-type,
+#tab-banners .table-wrap tbody td:nth-child(6) button:first-child,
+#tab-banners .table-wrap tbody td:last-child button:first-child {
+    background-color: rgba(47, 104, 230, 0.15) !important;
+    border-color: rgba(47, 104, 230, 0.4) !important;
+    color: #8db1ff !important;
+}
+
+.table-wrap tbody td:nth-child(6) button:first-child:hover,
+.table-wrap tbody td:nth-child(6) button:first-of-type:hover,
+.table-wrap tbody td:nth-child(6) a:first-child:hover,
+.table-wrap tbody td:nth-child(6) [class*="edit" i]:hover,
+.table-wrap tbody td:nth-child(6) [id*="edit" i]:hover,
+.table-wrap tbody td:last-child button:first-child:hover,
+.table-wrap tbody td:last-child button:first-of-type:hover,
+.table-wrap tbody td:last-child [class*="edit" i]:hover,
+.table-wrap tbody td:last-child [id*="edit" i]:hover,
+#bannerTableBody td:nth-child(6) button:first-child:hover,
+#bannerTableBody td:nth-child(6) button:first-of-type:hover,
+#bannerTableBody td:last-child button:first-child:hover,
+#tab-banners .table-wrap tbody td:nth-child(6) button:first-child:hover,
+#tab-banners .table-wrap tbody td:last-child button:first-child:hover {
+    background-color: var(--blue) !important;
+    border-color: var(--blue) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(47, 104, 230, 0.45) !important;
+}
+
+/* DELETE — red tint, glows on hover */
+.table-wrap tbody td:nth-child(6) button:last-child,
+.table-wrap tbody td:nth-child(6) button:last-of-type,
+.table-wrap tbody td:nth-child(6) a:last-child,
+.table-wrap tbody td:nth-child(6) [class*="delete" i],
+.table-wrap tbody td:nth-child(6) [id*="delete" i],
+.table-wrap tbody td:last-child button:last-child,
+.table-wrap tbody td:last-child button:last-of-type,
+.table-wrap tbody td:last-child [class*="delete" i],
+.table-wrap tbody td:last-child [id*="delete" i],
+#bannerTableBody td:nth-child(6) button:last-child,
+#bannerTableBody td:nth-child(6) button:last-of-type,
+#bannerTableBody td:last-child button:last-child,
+#bannerTableBody td:last-child button:last-of-type,
+#tab-banners .table-wrap tbody td:nth-child(6) button:last-child,
+#tab-banners .table-wrap tbody td:last-child button:last-child {
+    background-color: rgba(217, 75, 75, 0.15) !important;
+    border-color: rgba(217, 75, 75, 0.4) !important;
+    color: #ff9292 !important;
+}
+
+.table-wrap tbody td:nth-child(6) button:last-child:hover,
+.table-wrap tbody td:nth-child(6) button:last-of-type:hover,
+.table-wrap tbody td:nth-child(6) a:last-child:hover,
+.table-wrap tbody td:nth-child(6) [class*="delete" i]:hover,
+.table-wrap tbody td:nth-child(6) [id*="delete" i]:hover,
+.table-wrap tbody td:last-child button:last-child:hover,
+.table-wrap tbody td:last-child button:last-of-type:hover,
+.table-wrap tbody td:last-child [class*="delete" i]:hover,
+.table-wrap tbody td:last-child [id*="delete" i]:hover,
+#bannerTableBody td:nth-child(6) button:last-child:hover,
+#bannerTableBody td:nth-child(6) button:last-of-type:hover,
+#bannerTableBody td:last-child button:last-child:hover,
+#tab-banners .table-wrap tbody td:nth-child(6) button:last-child:hover,
+#tab-banners .table-wrap tbody td:last-child button:last-child:hover {
+    background-color: var(--red) !important;
+    border-color: var(--red) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(217, 75, 75, 0.45) !important;
+}
+
+/* Keyboard focus */
+.table-wrap tbody td:nth-child(6) button:focus-visible,
+.table-wrap tbody td:last-child button:focus-visible {
+    outline: 2px solid var(--primary) !important;
+    outline-offset: 2px !important;
+}
+
+/* Icon normalization */
+.table-wrap tbody td:nth-child(6) .material-symbols-outlined,
+.table-wrap tbody td:nth-child(6) svg,
+.table-wrap tbody td:nth-child(6) i,
+.table-wrap tbody td:last-child .material-symbols-outlined,
+.table-wrap tbody td:last-child svg,
+.table-wrap tbody td:last-child i {
+    font-size: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+
+/* ============================================================
+   10. MODALS & TOAST
+   ============================================================ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: 12px;
+    color: var(--text-main);
+    max-width: 400px;
+}
+
+.btn-danger {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-danger:hover {
+    background: #c43c3c;
+    transform: translateY(-1px);
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    padding: 12px 24px;
+    border-radius: 6px;
+    border-left: 4px solid var(--primary);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+
+/* ============================================================
+   11. RESPONSIVE BREAKPOINTS
+   ============================================================ */
+@media (max-width: 1024px) {
+    .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-card .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .table-wrap tbody {
+        grid-template-columns: 1fr;
+    }
+}
